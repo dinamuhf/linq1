@@ -36,6 +36,28 @@ namespace ASSLINQ
                 Console.WriteLine($"Value: {digit.Value}, Name: {digit.Name}");
             Console.WriteLine(new string('-', 50));
             #endregion
+
+            #region 2
+            Console.WriteLine("1) First Product Out of Stock:");
+            var firstOutOfStock = ListGenerators.ProductList
+                .FirstOrDefault(p => p.UnitsInStock == 0);
+            Console.WriteLine(firstOutOfStock);
+            Console.WriteLine(new string('-', 50));
+
+            Console.WriteLine("2) First Product with Price > 1000:");
+            var expensiveProduct = ListGenerators.ProductList
+                .FirstOrDefault(p => p.UnitPrice > 1000);
+            Console.WriteLine(expensiveProduct != null ? expensiveProduct.ToString() : "No product found");
+            Console.WriteLine(new string('-', 50));
+
+            Console.WriteLine("3) Second number > 5:");
+            int[] numbers = { 5, 4, 1, 3, 9, 8, 6, 7, 2, 0 };
+            var secondNumberGreaterThan5 = numbers
+                .Where(n => n > 5)
+                .Skip(1)
+                .FirstOrDefault();
+            Console.WriteLine(secondNumberGreaterThan5);
+            #endregion
         }
     }
 }
